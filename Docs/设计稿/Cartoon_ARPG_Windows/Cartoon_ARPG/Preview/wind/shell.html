@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>风遁 · 螺旋手里剑</title>
+<style>
+*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;height:100dvh;background:#070e19;color:white;font-family:"PingFang SC",system-ui,sans-serif;user-select:none}
+main{width:min(100vw,177.7778dvh);aspect-ratio:16/9;position:relative;overflow:hidden;container-type:inline-size}
+canvas{width:100%;height:100%;display:block}
+header,footer,nav,.name,.speeds{display:flex;align-items:center}
+header,footer{position:absolute;left:3%;right:3%;justify-content:space-between}
+header{top:5%;text-shadow:0 2px 9px #0b1b32}
+.name{gap:1cqw}h1{margin:0;font-size:2.15cqw;letter-spacing:.12em;font-weight:800}
+small{color:#aef4ff;font-size:.77cqw;font-weight:700;letter-spacing:.26em;display:block;margin-bottom:.15cqw}
+.logo{width:4.3cqw;height:4.3cqw;filter:drop-shadow(0 2px 7px #183f64)}
+nav,footer{background:#09152be8;border:1px solid #ffffff30;backdrop-filter:blur(9px);box-shadow:0 .4cqw 2cqw #070e1922}
+nav{padding:.3cqw;border-radius:2cqw}
+button{cursor:pointer;display:grid;place-items:center;border:none;background:none;color:#c6d4e8;font:600 1.03cqw system-ui;padding:.47cqw 1.15cqw;white-space:nowrap;border-radius:2cqw}
+button:hover{color:white;background:#ffffff16}
+button.on,#play{color:#072338;background:#a5f1ff}
+footer{bottom:4%;border-radius:1.2cqw;padding:1.1cqw 1.6cqw;gap:1.4cqw}
+.icon{width:2.45cqw;height:2.45cqw;padding:.5cqw}
+.icon svg{width:100%;height:100%}
+#play{width:3cqw;height:3cqw;padding:.8cqw}
+#track{flex:1;position:relative;height:3.1cqw;margin:0 1cqw}
+input{appearance:none;position:absolute;width:100%;height:1.6cqw;background:transparent;margin:0;top:0;left:0;cursor:pointer}
+input::-webkit-slider-thumb{appearance:none;width:.88cqw;height:.88cqw;background:white;border-radius:50%;box-shadow:0 0 .8cqw #20cbff}
+#bar{position:absolute;top:.65cqw;height:.3cqw;left:0;right:0;border-radius:2em;background:#ffffff32}
+#fill{height:100%;background:#84eaff;border-radius:2em}
+#markers button{position:absolute;top:1.42cqw;transform:translateX(-50%);font-size:.88cqw;padding:.12cqw .36cqw;letter-spacing:.1em}
+#markers button.active{color:#98efff}
+#markers button:before{position:absolute;content:'';height:.54cqw;top:-.9cqw;background:#fff9;width:1px}
+.speeds{gap:.1cqw;border-left:1px solid #ffffff36;padding-left:1cqw}
+.speeds button{padding:.46cqw .75cqw}
+#time{font:1.09cqw ui-monospace,monospace;min-width:4.2cqw}
+#wait{position:absolute;inset:0;display:grid;place-items:center;color:#b6eaff;background:#081931;letter-spacing:.3em}
+</style>
+<main>
+<header><div class="name"><svg class="logo" viewBox="-50 -50 100 100"><g fill="#e9feff"><path id="b" d="M-10 -7 Q-3 -34 19 -48 Q8 -30 14 -4 L7 -7 Q4 -15 -10 -7"/><use href="#b" transform="rotate(90)"/><use href="#b" transform="rotate(180)"/><use href="#b" transform="rotate(270)"/></g><circle r="8" stroke="#8cecff" stroke-width="4" fill="none"/></svg>
+<div><small>风遁　/　WIND STYLE</small><h1>螺旋手里剑</h1></div></div>
+<nav><button id="yard" class="on">钟庭</button><button id="night">暗场</button></nav></header>
+<footer>
+<button class="icon" id="play" title="播放 / 暂停（空格）"></button>
+<button class="icon" id="restart" title="重播（R）"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2.3"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 1 7"/></svg></button>
+<div id="track"><div id="bar"><div id="fill"></div></div><div id="markers"></div><input type="range" aria-label="时间轴" min="0" max="6500" value="0" step="1"></div>
+<div id="time"></div><div class="speeds"><button>0.25×</button><button>0.5×</button><button class="on">1×</button></div>
+<button class="icon" id="expand" title="全屏"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 3H3V9M15 3h6v6M3 15v6h6M21 15v6h-6"/></svg></button>
+</footer><div id="wait">凝聚风遁…</div></main>
+<script>/*BUNDLE*/</script></html>

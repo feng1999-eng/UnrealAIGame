@@ -21,6 +21,11 @@ git lfs pull
 
 `CandySmash`、`Chidori` 和 `WindVortex` 各自是一个 Node.js 项目。进入对应目录运行 `npm ci` 安装依赖，再运行 `npm start` 启动预览或 `npm run build` 构建离线 HTML。UE 与 Blender 的重建方式见 [CandySmash](CandySmash/unreal/README.md) 和 [WindVortex](WindVortex/unreal/README.md)。
 
+## 设计稿与素材库
+
+- [卡通 ARPG 设计稿](Docs/设计稿/Cartoon_ARPG_Windows/Cartoon_ARPG/README.md)包含策划、数值表、预览和参考项目。
+- [Yae Wind 素材库](Docs/素材库/Yae_Wind_UE/UE_HANDOFF.md)包含人物模型、特效、音频、预览和 UE 交接资料。
+
 ## 多人开发
 
 从最新的 `main` 建立工作分支，提交后推送到 GitHub，再开 Pull Request 合并。修改同一个 UE 蓝图、关卡或其他二进制资产前，和队友约好由谁编辑。Git 无法像合并源码一样合并这些资源。

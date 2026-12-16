@@ -1,0 +1,2 @@
+const fs=require("fs"), code=require('esbuild').buildSync({entryPoints:['game.js'],minify:true,bundle:true,write:false,loader:{'.png':'dataurl'}}).outputFiles[0].text;
+fs.writeFileSync('雷瞬.html','<!doctype html><meta charset=utf-8><title>雷瞬 · 钟庭试炼</title><style>body{background:#101725;margin:0;display:grid;place-items:center;height:100vh;overflow:hidden}main{position:relative;width:min(100vw,177.777vh);aspect-ratio:16/9;cursor:crosshair}canvas{position:absolute;width:100%;height:100%}</style><main></main><script>'+code+'</script>')
