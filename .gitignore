@@ -1,13 +1,5 @@
 /.codex/
 
-# Unreal project outputs and local editor state
-/我的项目/Binaries/
-/我的项目/DerivedDataCache/
-/我的项目/Intermediate/
-/我的项目/Saved/
-/我的项目/Plugins/**/Binaries/
-/我的项目/Plugins/**/Intermediate/
-
 # Local IDE files and generated dependencies
 .idea/
 .vs/
