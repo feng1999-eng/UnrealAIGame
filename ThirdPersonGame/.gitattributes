@@ -1,0 +1,2 @@
+# Audio source assets follow the repository's Git LFS convention.
+*.wav filter=lfs diff=lfs merge=lfs -text

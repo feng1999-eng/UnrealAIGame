@@ -13,6 +13,10 @@ git lfs pull
 
 打开 `我的项目/我的项目.uproject`。在内容浏览器中打开 `Content/Runtime/Maps/L_LynaePlay`，按 **Alt + P** 进入试玩。按键和资源结构见[试玩工程说明](我的项目/README.md)。
 
+## 试玩神社湖工程
+
+用 Unreal Engine 5.9 打开 `ThirdPersonGame/ThirdPersonGame.uproject`，按提示编译 C++ 模块，然后在默认关卡 `L_ShrineLake` 点击运行。按 **R** 施放螺旋手里剑。按键、技能参数与源资产位置见[神社湖操作说明](ThirdPersonGame/Preview/YaeWind/操作说明.md)。
+
 ## 编辑网页版特效
 
 `CandySmash`、`Chidori` 和 `WindVortex` 各自是一个 Node.js 项目。进入对应目录运行 `npm ci` 安装依赖，再运行 `npm start` 启动预览或 `npm run build` 构建离线 HTML。UE 与 Blender 的重建方式见 [CandySmash](CandySmash/unreal/README.md) 和 [WindVortex](WindVortex/unreal/README.md)。
