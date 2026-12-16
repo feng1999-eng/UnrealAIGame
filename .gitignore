@@ -1,0 +1,29 @@
+/.codex/
+
+# Unreal project outputs and local editor state
+/我的项目/Binaries/
+/我的项目/DerivedDataCache/
+/我的项目/Intermediate/
+/我的项目/Saved/
+/我的项目/Plugins/**/Binaries/
+/我的项目/Plugins/**/Intermediate/
+
+# Local IDE files and generated dependencies
+.idea/
+.vs/
+.vscode/
+*.sln
+*.VC.db
+*.VC.opendb
+node_modules/
+dist/
+__pycache__/
+*.py[cod]
+*.blend[0-9]*
+.DS_Store
+Thumbs.db
+
+# Local credentials and environment overrides
+.env
+.env.*
+!.env.example

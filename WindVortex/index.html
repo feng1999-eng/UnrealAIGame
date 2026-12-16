@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#06121f">
+  <title>风遁 · 螺旋手里剑</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas aria-label="风术师与螺旋手里剑，拖动旋转，滚轮或双指缩放"></canvas>
+  <header>
+    <h1><span>风遁</span>螺旋手里剑</h1>
+    <div>WIND STYLE <i></i> RASENSHURIKEN</div>
+  </header>
+  <nav aria-label="播放控制">
+    <button id="replay" aria-label="重新聚能" title="重新聚能 (R)">
+      <svg viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 1.5 7M4 4v6h6"/></svg>
+    </button>
+    <button id="play" aria-label="暂停" title="暂停 (空格)">
+      <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+      <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M6 3.8v16.4L20 12z"/></svg>
+    </button>
+    <button id="speed" title="切换播放速度" aria-label="切换播放速度">1×</button>
+    <button id="fullscreen" aria-label="全屏" title="全屏 (F)">
+      <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></svg>
+    </button>
+  </nav>
+  <footer>
+    <div class="views" role="group" aria-label="切换视角">
+      <button aria-pressed="true" title="全景 (1)">
+        <svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3 17 5.5-6 4 4 3-3 6 6"/><circle cx="15" cy="9" r=".75"/></svg>全景
+      </button>
+      <button aria-pressed="false" title="特写 (2)">
+        <svg viewBox="0 0 24 24"><path d="M3 8V4h5m8 0h5v4m0 8v4h-5m-8 0H3v-4"/><circle cx="12" cy="12" r="4"/></svg>特写
+      </button>
+      <button aria-pressed="false" title="俯视 (3)">
+        <svg viewBox="0 0 24 24"><path d="m2 10 10-6 10 6-10 6zM2 14l10 6 10-6"/></svg>俯视
+      </button>
+    </div>
+    <div class="help">
+      <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg>
+      拖动旋转 <b>·</b> 滚轮缩放 <b>·</b> H 隐藏界面
+    </div>
+  </footer>
+  <output hidden></output>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

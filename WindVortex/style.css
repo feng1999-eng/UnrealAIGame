@@ -1,0 +1,116 @@
+:root {
+  color-scheme: dark;
+  --gutter: clamp(16px, 3.2vw, 60px);
+  --glass: linear-gradient(145deg, #102838c4, #020c18bd);
+}
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #06121f;
+  color: #f3fcff;
+  font: 14px "Microsoft YaHei", sans-serif;
+  user-select: none;
+}
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none }
+canvas:active { cursor: grabbing }
+header, nav, footer {
+  position: fixed;
+  transition: opacity .22s;
+  pointer-events: none;
+}
+.clean :is(header, nav, footer) { opacity: 0; visibility: hidden }
+header {
+  top: max(env(safe-area-inset-top), 4.7vh);
+  left: var(--gutter);
+  font-size: clamp(26px, 2.95vw, 58px);
+  text-shadow: 0 2px 16px #001322;
+}
+h1 {
+  font: 700 1em/1 STKaiti, KaiTi, "Kaiti SC", serif;
+  letter-spacing: .025em;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  transform: skew(-7deg);
+}
+h1 span {
+  background: #dc4f29;
+  box-shadow: inset 0 0 0 2px #dc4f29, inset 0 0 0 3px #ffbe88a8;
+  border-radius: 4px 2px;
+  padding: .3em .18em;
+  writing-mode: vertical-rl;
+  font-size: .41em;
+  letter-spacing: .06em;
+  margin-right: .45em;
+  color: #ffeed3;
+  text-shadow: none;
+}
+header div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 1em 0 0;
+  font: 600 .25em/1.2 Arial, sans-serif;
+  letter-spacing: .22em;
+  color: #bbd2df;
+}
+i { width: 12%; height: 1px; background: #ff8952 }
+nav, footer, .views, .help, button { display: flex; align-items: center }
+nav { top: max(env(safe-area-inset-top), 4.7vh); right: var(--gutter); gap: 10px }
+footer {
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: max(env(safe-area-inset-bottom), 4.7vh);
+  justify-content: space-between;
+}
+button {
+  cursor: pointer;
+  pointer-events: auto;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font: inherit;
+  justify-content: center;
+  transition: background-color .2s, color .2s;
+}
+nav button, .views {
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  border: 1px solid #c7ecff40;
+  border-radius: 40px;
+  box-shadow: 0 3px 16px #0002;
+}
+nav button { width: 42px; height: 42px; font: 600 15px Arial }
+#speed { min-width: 46px; width: auto; padding: 0 12px }
+svg { width: 19px; height: 19px; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round }
+svg:not([fill]) { fill: none; stroke: currentColor }
+button:not(.alt) svg + svg, button.alt svg:first-child { display: none }
+.views { padding: 4px; gap: 2px }
+.views button { color: #d3e6ef; border-radius: 32px; gap: 7px; padding: 0 17px; height: 36px }
+.views [aria-pressed=true] { background: #d3f1ff25; color: white }
+.views [aria-pressed=true] svg { color: #77edff }
+button:hover { background-color: #3a596f; color: white }
+button:focus-visible { outline: 2px solid #6ef7ff }
+.help {
+  gap: 10px;
+  font-size: 12px;
+  letter-spacing: .06em;
+  color: #daebf4;
+  text-shadow: 0 1px 4px #041322, 0 2px 12px #03263e;
+}
+.help svg { width: 16px }
+output { position: fixed; inset: 45% 5% auto; text-align: center; font-size: 16px }
+@media (max-width: 800px), (pointer: coarse) {
+  .help { display: none }
+  nav { gap: 6px }
+  nav button, #speed { height: 36px; min-width: 36px; width: auto; padding: 0 8px; font-size: 12px }
+  svg { width: 16px; height: 16px }
+  .views button { height: 32px; padding: 0 13px; font-size: 13px }
+}
+@media (max-width: 680px) and (orientation: portrait) {
+  header { font-size: clamp(20px, 5.2vw, 26px) }
+  footer { justify-content: center }
+  nav, header { top: max(22px, env(safe-area-inset-top)) }
+  nav { gap: 4px }
+  nav button, #speed { height: 32px; min-width: 32px; padding: 0 6px }
+}
