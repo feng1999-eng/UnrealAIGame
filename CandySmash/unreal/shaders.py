@@ -124,7 +124,11 @@ c += float3(1.,.84,.55)*.54*pow(max(0.,dot(R,normalize(float3(.72,.8,-.5)))),16.
 c += float3(1.,.79,.75)*edge*.45;
 c *= occlusion;
 
-return m.rgb(m.frameColor(saturate(c),ScreenUV.xy))*.975+float3(.016,.012,.018);
+// Keep the painted stripes below the bloom threshold, with thin glossy highlights.
+float coat = smoothstep(.89,.99,gloss) * occlusion;
+float3 sugar = m.rgb(m.frameColor(saturate(c),ScreenUV.xy));
+return sugar*.91 + float3(.018,.009,.026) + coat*float3(.78,.52,.37)
+       + float3(.11,.25,.41)*edge*edge;
 """
 mesh("Lollipop",TIME+ROT+"float3 p=ShadeN.xzy;"+TURN+GLAZE,TIME+LOCAL+ROT+TURN+"""
 p*=float3(1.+.062*squash,1.-.112*squash,1.+.062*squash);
@@ -148,7 +152,10 @@ float aura = max(0., 1.-abs(v-.5));
 float3 c = m.enamel(dye,v,u,clock*3.);
 c += float3(.88,.77,.54)*(.43*pow(u,5.)+.45*(1.-smoothstep(0.,.05,core)));
 
-return float4(m.rgb(saturate(lerp(dye,c,a))),power*max(a,.57*aura*aura*smoothstep(0.,.23,u)));
+float glimmer = pow(saturate(1.-abs(v-.72)*21.),2.) * smoothstep(.17,.9,u);
+float3 enamel = m.rgb(saturate(lerp(dye,c,a)));
+enamel += glimmer * lerp(float3(.31,.44,.73),float3(.88,.44,.13),dye.r);
+return float4(enamel,power*max(a,.49*aura*aura*smoothstep(0.,.23,u)));
 """
 # A vertex address is independent of the strip address shared by both edges.
 for name,model,row,start,stop,stride in [
@@ -194,7 +201,10 @@ c += float3(.32,.19,.13)*(1.-smoothstep(.0,.8,r));
 c += .26*(1.-smoothstep(.008,.04,abs(r-tip+.08)));
 float haze = 1.-smoothstep(.45,.94,r);
 
-return float4(m.rgb(saturate(lerp(float3(.88,.09,.28),c,a))),pow(saturate(echo),1.55)*max(.91*haze,a));
+float fine = 1.-smoothstep(.002,.014,abs(v-.86-.032*wave));
+float3 echoColor = m.rgb(saturate(lerp(float3(.88,.09,.28),c,a)));
+echoColor += fine * float3(.36,.54,.72) * smoothstep(.2,.8,r);
+return float4(echoColor,pow(saturate(echo),1.55)*max(.74*haze,.9*a));
 """,TIME+LOCAL+"""
 p.xz*=4.28*(.55+.45*m.out3((hit-.22)/.65))*(1.-.45*smoothstep(4.23,4.78,t));
 p.y=.052;
@@ -210,10 +220,12 @@ float shards = 1.-smoothstep(.69,.72,r-.19*blade*m.brush(floor(u)));
 float rim = 1.-smoothstep(.011,.059,abs(r-.57-.05*sin(a*3.+4.*hit)));
 float core = 1.-smoothstep(.13,.57,r);
 float3 col = lerp(float3(1.,.11,.16),float3(1.,.64,.04),hot);
-col += float3(.31,.42,.68)*(core+.61*hot+.47*rim);
-float opacity = .76*hot+.28*shards+.89*rim+.55*core;
+col += float3(.19,.32,.49)*(core+.38*hot+.44*rim);
+float opacity = .63*hot+.24*shards+.77*rim+.41*core;
 
-return float4(m.rgb(saturate(col)),saturate(opacity)*smoothstep(.0,.035,hit)*(1.-smoothstep(.22,.67,hit)));
+float shock = 1.-smoothstep(.005,.025,abs(r-.83*m.out3(hit/.33)));
+float3 burst = m.rgb(saturate(col)) + shock*float3(.34,.74,1.55);
+return float4(burst,saturate(opacity+.83*shock)*smoothstep(.0,.035,hit)*(1.-smoothstep(.18,.57,hit)));
 """,TIME+LOCAL+"p.xz*=3.39*m.out3(hit/.17);p.y=.068;p.z+=.16;"+END,model="Disc")
 
 # Instanced transforms. The FBX rest mesh has a grid layout for editing.
@@ -291,7 +303,8 @@ float strength=m.at(MotionTex,3.*i,frame).a;
 q=abs(q);
 float star=max(0.,1.-max(q.x,q.y)-21.*q.x*q.y);
 float halo=pow(saturate(1.-length(q)),4.);
-return float4((tint*(star*star*1.85+halo*.48)+star*star*star*.83)*1.02,strength);
+float facet = pow(saturate(1.-11.*abs(q.x-q.y)-2.9*length(q)),3.);
+return float4(tint*(star*star*1.64+halo*.32)+star*star*star*.66+facet*float3(.36,.65,.88),strength);
 """,LOCAL+CARD+"""
 float4 pos=m.at(MotionTex,3.*i,frame);
 float3 params=m.at(MotionTex,3.*i+1.,frame).xyz;
@@ -306,6 +319,6 @@ for layer in ("Halo","Shadow"):
     plane="p=pos.xyz+float3(off.x,0.,off.y);"
     orient=plane if shadow else FACE+"if(i==4.||i==59.) "+plane
     surface=addr+"float falloff=pow(saturate(1.-dot(q,q)),3.)*tint.a;"
-    surface+="return float4(.015,.0015,.026,1.-pow(saturate(1.-falloff),2.23));" if shadow else "return float4(tint.rgb*falloff*(i==4.?.18:(i==59.?.42:(i==58.?.45:.55))),1.);"
+    surface+="return float4(.015,.0015,.026,1.-pow(saturate(1.-falloff),2.23));" if shadow else "return float4(tint.rgb*falloff*(i==4.?.13:(i==59.?.29:(i==58.?.31:.39))),1.);"
     mesh(layer,surface,LOCAL+addr+"float2 off=q*pos.w;"+orient+END,"glass" if shadow else "add","Disc")
 
