@@ -11,11 +11,12 @@ cd UnrealAIGame
 git lfs pull
 ```
 
-打开 `我的项目/我的项目.uproject`。在内容浏览器中打开 `Content/Runtime/Maps/L_LynaePlay`，按 **Alt + P** 进入试玩。按键和资源结构见[试玩工程说明](我的项目/README.md)。
+打开 `ThirdPersonGame/ThirdPersonGame.uproject`，按提示编译 C++ 模块。在内容浏览器双击关卡，再按 **Alt + P** 试玩。
 
-## 试玩神社湖工程
-
-用 Unreal Engine 5.9 打开 `ThirdPersonGame/ThirdPersonGame.uproject`，按提示编译 C++ 模块，然后在默认关卡 `L_ShrineLake` 点击运行。按 **R** 施放螺旋手里剑。按键、技能参数与源资产位置见[神社湖操作说明](ThirdPersonGame/Preview/YaeWind/操作说明.md)。
+| 试玩关卡 | 内容浏览器路径 | 玩法 |
+| --- | --- | --- |
+| 琳奈地铁 | `Content/Runtime/Maps/L_LynaePlay` | 鼠标左右键连击，**E** 施放风遁，**R** 播放糖果重击。见[琳奈操作说明](ThirdPersonGame/README.md)。 |
+| 神社湖 | `Content/YaeWind/L_ShrineLake`（默认打开） | **R** 施放螺旋手里剑并破坏场景道具。见[神社湖操作说明](ThirdPersonGame/Preview/YaeWind/操作说明.md)。 |
 
 ## 编辑网页版特效
 
