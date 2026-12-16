@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>绯羽 · 角色 01</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 49% 33%,#fffcf5 6%,#faf7f2 50%,#e4dfdb);color:#28242c;font:14px "PingFang SC","Microsoft YaHei",sans-serif;user-select:none;overflow:hidden}
+canvas{display:block;width:100vw;height:100dvh;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+header,footer,aside{position:fixed;display:flex;align-items:center}
+header{left:3.4vw;top:4.5vh;gap:16px}
+.mark{width:42px;color:#a31a33}
+small{letter-spacing:.28em;font:600 11px system-ui;letter-spacing:.26em}
+header strong{display:block;font-size:16px;letter-spacing:.15em}
+aside{top:20vh;left:4vw;align-items:flex-start;flex-direction:column;pointer-events:none}
+aside b{font:italic 500 clamp(52px,6vw,108px) "Songti SC","STSong",serif;letter-spacing:.02em}
+aside span{display:block;letter-spacing:.28em;color:#9c2939;font:600 11px system-ui;letter-spacing:.36em;margin:15px 0 0 10px}
+nav{position:fixed;right:3.5vw;top:4.5vh;display:flex;gap:8px}
+button{border:0;color:inherit;cursor:pointer;font:600 13px inherit;font-family:inherit;white-space:nowrap;background:transparent;padding:11px 16px;line-height:1.35;border-radius:8px}
+button:hover{background:#ddd6d0}
+button.sel{color:#fff;background:#2b2831}
+nav button{border:1px solid #29253132}
+nav button:last-child{background:#9b1d33;color:white;border:1px solid transparent}
+footer{left:50%;bottom:3.2vh;transform:translate(-50%);gap:3px;padding:5px;background:#fffffff0;box-shadow:0 5px 23px #3e263318;border:1px solid #30202d15;border-radius:13px}
+i{width:1px;height:21px;background:#34263026;margin:0 4px}
+#spin.sel{background:#9b1d33}
+.tip{position:fixed;left:3.4vw;bottom:4.8vh;color:#746970;letter-spacing:.06em;font-size:12px;line-height:1.9}
+#wait{position:fixed;right:3.5vw;bottom:5vh;letter-spacing:.1em;color:#832536}
+@media(max-width:1024px){.tip{display:none}button{padding:10px 12px}}
+@media(max-width:760px){aside{display:none}header{top:3vh;gap:6px}nav{top:3vh}header strong{font-size:13px}small{font-size:8px}.mark{width:29px}button{font-size:11px;padding:8px}footer{gap:0}i{margin:0 2px}}
+body.clean header,body.clean aside,body.clean nav,body.clean footer,body.clean .tip{display:none}
+</style>
+<header><svg class="mark" viewBox="0 0 50 50"><path fill="currentColor" d="M24 0L31 21 50 25 30 30 25 50 20 31 0 25 19 20Z M15 15L5 5 18 11ZM35 15L45 5 39 18ZM15 35L5 45 11 32ZM35 35L45 45 32 39Z"/><circle cx="25" cy="25" r="4" fill="#faf7f2"/></svg><div><small>CHARACTER 01</small><strong>角色预览</strong></div></header>
+<aside><b>绯羽</b><span>FEIYU</span></aside>
+<nav><button id="item">隐藏配饰</button><button id="download">导出 GLB ↓</button></nav>
+<footer><button data-view="home" class="sel">原画角度</button><button data-view="front">正面</button><button data-view="side">侧面</button><button data-view="back">背面</button><button data-view="head">近景</button><i></i><button id="spin">自动旋转</button></footer>
+<div class="tip">拖动旋转　·　滚轮缩放<br>右键拖动平移　·　双击复位</div><div id="wait">正在加载模型…</div>
+<script>/*VIEW*/</script></html>

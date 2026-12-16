@@ -1,0 +1,19 @@
+﻿卡通暗黑like　|　Windows 交接　|　2026-12-16
+
+完整解压到短路径，例如 D:\ARPG。用 Chrome 或 Edge 打开「00_项目总览.html」，左侧可跳转查看各份计划书、设计、数值、UE 架构、原画和试玩。保留目录结构，网页才能访问附件。
+
+给接手的 AI
+
+先读 README.md、Docs/Design/Progression-v0.1.md 和 Docs/Design/GameDesign-v0.1.md，了解游戏目标与首个地牢。再读角色构筑、数值表、试玩和 Docs/Architecture/Foundation-v0.2.md。策划中的名称、关卡、数值和架构均为待评审方案。美术按最近确定的方向处理，采用明亮、日漫卡通、斜俯视 2.5D，暗黑like 指玩法和刷宝构筑。
+
+本次角色与技能接入按 Delivery/Yae_Wind_UE/START_HERE.txt 和 UE_HANDOFF.md 进行。该目录含原模型、Three.js 源码、可导入 FBX、可编辑 Blender 工程、轨迹和参考演出。UE 导入与实际运行仍待 Windows 验证。不要把演示的 7 秒直接定为实战技能时长。
+
+参考资料
+
+Docs/Balance　含首轮数值推演.xlsx 和公式说明。
+References/Concepts　含三版原画八张。v03 为雷遁突进。
+References/FrostSword、References/SwordArts　含霜落、万剑归宗的网页、Unity 与 Blender 历史源包、录像和实测记录。
+Preview　为原工作目录的前端快照。雷瞬.html 是可玩样例。角色01、风刃旧版属于探索过程，保留供回查。定点透明 MOV 是全分辨率特效素材。Windows 重建当前八重神子演示时，请用 Delivery 里的脚本。
+History/ARPG　为迁移前两份架构文档，查历史时使用。当前版本在 Docs/Architecture。旧文档内少数 Mac 外部目录链接用于追溯，相关源码快照已放在 References 下。
+
+包内保留文档和素材原件，不包含已安装的 node_modules、本机缓存和 Unreal 工程。SHA256SUMS.txt 可用于传输后核对。

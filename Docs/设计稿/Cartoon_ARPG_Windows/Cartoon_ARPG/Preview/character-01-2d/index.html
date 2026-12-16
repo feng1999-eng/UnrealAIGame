@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>角色 01　·　2D 立绘</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 52% 32%,#fff 0,#fcfaf6 56%,#edeae5);color:#26242d;font:14px "PingFang SC",system-ui,sans-serif;user-select:none;overflow:hidden}
+canvas{display:block;width:100vw;height:100dvh;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+header,nav,footer,.modes{position:fixed;display:flex;align-items:center}
+header{left:3.1vw;top:3.8vh;gap:13px}
+.mark{width:41px;color:#a31a33}
+small{font:650 10px system-ui;letter-spacing:.24em;color:#9e2d37}
+header strong{display:block;font-size:17px;letter-spacing:.15em}
+nav{right:3.2vw;top:3.8vh;gap:9px}
+button,a{cursor:pointer;font:560 13px system-ui;white-space:nowrap;line-height:1.35;letter-spacing:.035em;border-radius:8px;text-decoration:none;color:inherit;background:transparent;border:none;padding:10px 17px}
+button:hover{background:#e8e1da}
+button.sel{color:white;background:#2b2831}
+nav button{border:1px solid #29253132}
+nav a{background:#9b1d33;color:white;border:1px solid transparent}
+.modes,footer{bottom:3.3vh;gap:4px;padding:5px;background:#fffffff2;color:#26242d;box-shadow:0 4px 18px #3e263312;border:1px solid #30202d16;border-radius:13px}
+.modes{left:50%;transform:translateX(-50%)}
+footer{right:3.2vw}
+footer button{font-size:17px;padding:6px 12px}
+#reset{width:65px;font:600 12px ui-monospace,monospace}
+#hint{position:fixed;left:3.1vw;bottom:5vh;color:#786f6e;font-size:12px;letter-spacing:.06em}
+#tags{position:fixed;top:12vh;width:100%;display:none;justify-content:space-around;font-size:12px;letter-spacing:.2em;color:#7a6865}
+.compare #tags{display:flex}
+.check{background:repeating-conic-gradient(#ebebeb 0 25%,#f7f7f7 0 50%) 0 0 / 28px 28px}
+.stage header,.stage #hint,.stage #checker{color:white;text-shadow:0 1px 4px #322b31}
+.stage header small,.stage .mark{color:#fff}
+.stage header,.stage #hint,.stage #checker{background:#221e2ac9;padding:9px 14px;border-radius:10px}
+[hidden]{display:none!important}
+#wait{position:fixed;top:47%;width:100%;text-align:center;color:#8a4a49}
+@media(max-width:960px){#hint{display:none}button,a{padding:9px 11px}}
+@media(max-width:740px){
+header{top:2.4vh;gap:7px}nav{top:2.4vh}header strong{font-size:14px}small{font-size:8px}.mark{width:26px}button,a{font-size:12px;padding:8px 12px}
+footer{right:50%;transform:translateX(50%);bottom:calc(3vh + 55px);padding:2px}
+footer button{font-size:14px}.modes{bottom:3vh}
+.compare #tags{top:22vh;font-size:10px}
+}
+</style>
+<header><svg class="mark" viewBox="0 0 50 50"><path fill="currentColor" d="M24 0L31 21 50 25 30 30 25 50 20 31 0 25 19 20Z M15 15L5 5 18 11ZM35 15L45 5 39 18ZM15 35L5 45 11 32ZM35 35L45 45 32 39Z"/><circle cx="25" cy="25" r="4" fill="#faf7f2"/></svg><div><small>CHARACTER 01</small><strong>角色立绘</strong></div></header>
+<nav><button id="checker">透明底</button><a download="角色01-立绘.png">下载 PNG ↓</a></nav>
+<div id="tags"><span>原图</span><span>日漫立绘</span></div>
+<div class="modes"><button data-view="full" class="sel">全身</button><button data-view="face">近景</button><button data-view="compare">原图对照</button><button data-view="stage">场景比例</button></div>
+<footer><button id="minus" title="缩小">−</button><button id="reset" title="还原比例">100%</button><button id="plus" title="放大">+</button></footer>
+<div id="hint">拖动平移　·　滚轮缩放　·　双击复位</div><div id="wait">正在载入立绘…</div>
+<script>/*VIEW*/</script></html>

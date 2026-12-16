@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>八重神子 · 3D 人物预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#422d43;font:14px system-ui,"PingFang SC",sans-serif;overflow:hidden;background:radial-gradient(ellipse at 52% 43%,#fffdfb 0,#fff9f5 41%,#f1e4e5 100%);user-select:none}
+canvas{display:block;width:100vw;height:100dvh;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+header,footer,nav,aside,.tip{position:absolute;display:flex;align-items:center}
+header{top:5vh;left:3.4vw;gap:13px}
+header svg{width:38px;height:38px;fill:#ac365a}
+header small{font:640 11px system-ui;letter-spacing:.23em}
+aside{top:22vh;left:5vw;align-items:flex-start;flex-direction:column;pointer-events:none}
+h1{font:600 clamp(36px,4.4vw,85px) "Songti SC",serif;letter-spacing:.06em;margin:6px 0 0}
+aside b{letter-spacing:.34em;color:#a03857;font:600 12px system-ui;letter-spacing:.34em}
+aside span{font:13px "Songti SC",serif;letter-spacing:.24em;color:#725263;margin-top:19px;border-left:2px solid #b64b67;padding-left:11px}
+nav{right:3.4vw;top:4.6vh;gap:9px}
+button,select{font:560 13px system-ui;cursor:pointer;letter-spacing:.06em;border:0;white-space:nowrap;padding:10px 15px;border-radius:9px;color:inherit;background:transparent}
+button:hover{background:#f3e3e5}
+nav button,select{border:1px solid #67315130;background:#fffafaac}
+button.on{background:#963352;color:white}
+footer{bottom:3vh;left:50%;transform:translateX(-50%);background:#ffffffde;gap:4px;border:1px solid #90526826;border-radius:14px;padding:5px;box-shadow:0 4px 24px #410e3320;backdrop-filter:blur(10px)}
+.tip{left:3.4vw;bottom:4.4vh;font-size:12px;line-height:1.9;color:#826573}
+#credit{position:absolute;right:3.4vw;bottom:5vh;color:#826573;font-size:12px}
+#wait{position:fixed;inset:0;background:#fcf7f6;display:grid;place-items:center;letter-spacing:.2em;color:#923052}
+.clean header,.clean footer,.clean aside,.clean nav,.clean .tip,.clean #credit,.detail aside{display:none}
+#bind{border:1px solid #84214431;margin-left:3px}
+@media(max-width:1050px){.tip,#credit{display:none}h1{font-size:32px}button,select{padding:10px}}
+@media(max-width:790px){aside,header{display:none}nav{top:2vh;right:50%;transform:translateX(50%)}button,select{font-size:12px;padding:8px}footer{gap:0;bottom:2vh}}
+</style>
+<header><svg viewBox="-25 -25 50 50"><path id="petal" d="M0 -1Q-12 -9 -4 -23L0 -19L4 -23Q12 -9 0 -1"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/><circle r="3" fill="#ffefeb"/></svg><small>CHARACTER　/　01</small></header>
+<aside><b>YAE MIKO</b><h1>八重神子</h1><span>鸣神大社 · 宫司</span></aside>
+<nav><select aria-label="表情" id="expression"><option value="0">自然</option><option value="1">微笑</option><option value="2">眨眼</option><option value="3">认真</option></select><button id="idle" class="on">待机</button><button id="spin">自动旋转</button></nav>
+<footer><button data-cam="home" class="on">全身</button><button data-cam="face">近景</button><button data-cam="side">侧面</button><button data-cam="back">背面</button><button data-cam="top">俯视</button><button id="bind" aria-pressed="false" title="切换模型初始姿势，再点一次返回展示姿势">原姿势</button></footer>
+<div class="tip">拖动旋转　·　滚轮缩放<br>右键平移　·　双击复位</div>
+<div id="credit">模型提供　miHoYo　 /　 模型改造　观海</div>
+<div id="wait">正在读取八重神子 · PMX</div>
+<script>/*APP*/</script></html>
